@@ -1,0 +1,32 @@
+package academy.cashbackmerge;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+public record CampaignConfig(
+    @JsonProperty("movesLimit") int movesLimit,
+    @JsonProperty("spawnRules") List<SpawnRule> spawnRules
+) {
+    public void validate() {
+        if (movesLimit <= 0) {
+            throw new IllegalArgumentException("movesLimit должен быть больше 0");
+        }
+        if (spawnRules == null || spawnRules.isEmpty()) {
+            throw new IllegalArgumentException("spawnRules не могут быть пустыми");
+        }
+
+        BigDecimal sum = BigDecimal.ZERO;
+        for (SpawnRule rule : spawnRules) {
+            if (rule.probability() == null || rule.probability().compareTo(BigDecimal.ZERO) <= 0) {
+                throw new IllegalArgumentException("Вероятность должна быть > 0");
+            }
+            sum = sum.add(rule.probability());
+        }
+
+        if (sum.compareTo(BigDecimal.ONE) != 0) {
+            throw new IllegalArgumentException("Сумма вероятностей должна быть ровно равна 1.0, получено: " + sum);
+        }
+    }
+}
