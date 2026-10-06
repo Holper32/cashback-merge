@@ -5,15 +5,17 @@ import java.util.List;
 
 public class Board {
 
-    private static final int SIZE=4;
+    public record Position(int row, int col) {}
+    ;
 
-    public record Position(int row, int cow){};
+    public static final int SIZE = 4;
+    private final Tile[][] grid;
 
-    private Tile[][] grid;
-    public Board(){
-        this.grid=new Tile[SIZE][SIZE];
+    public Board() {
+        this.grid = new Tile[SIZE][SIZE];
     }
-    public Board(Board other){
+
+    public Board(Board other) {
         this.grid = new Tile[SIZE][SIZE];
         for (int r = 0; r < SIZE; r++) {
             for (int c = 0; c < SIZE; c++) {
@@ -21,6 +23,7 @@ public class Board {
             }
         }
     }
+
     private void checkBounds(int row, int col) {
         if (row < 0 || row >= SIZE || col < 0 || col >= SIZE) {
             throw new IndexOutOfBoundsException("плитка выходит за пределы поля 4x4");
@@ -36,6 +39,7 @@ public class Board {
         checkBounds(row, col);
         grid[row][col] = tile;
     }
+
     public boolean isEmpty(int row, int col) {
         return getTile(row, col) == null;
     }
