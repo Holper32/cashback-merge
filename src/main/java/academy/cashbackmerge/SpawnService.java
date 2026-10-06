@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.Random;
 
 public class SpawnService {
+
+    private static final int RANDOM_SCALE = 10_000;
+
     public void spawnTile(Board board, List<SpawnRule> spawnRules, Random random) {
         List<Board.Position> empty = board.getEmptyPositions();
 
@@ -14,7 +17,7 @@ public class SpawnService {
 
         Board.Position pos = empty.get(random.nextInt(empty.size()));
 
-        BigDecimal roll = BigDecimal.valueOf(random.nextInt(10_000)).divide(BigDecimal.valueOf(10_000));
+        BigDecimal roll = BigDecimal.valueOf(random.nextInt(RANDOM_SCALE)).divide(BigDecimal.valueOf(RANDOM_SCALE));
 
         BigDecimal comulative = BigDecimal.ZERO;
 

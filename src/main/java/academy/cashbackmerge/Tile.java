@@ -8,13 +8,6 @@ public record Tile(int value) {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Tile tile = (Tile) o;
-        return value == tile.value;
-    }
-
-    @Override
     public String toString() {
         return value + "%";
     }

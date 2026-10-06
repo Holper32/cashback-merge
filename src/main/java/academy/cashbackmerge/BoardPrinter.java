@@ -1,6 +1,7 @@
 package academy.cashbackmerge;
 
-public class BoardPrinter {
+public final class BoardPrinter {
+    private BoardPrinter() {}
 
     public static String printToString(Board board) {
         StringBuilder sb = new StringBuilder();
