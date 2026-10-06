@@ -1,7 +1,16 @@
 package academy.cashbackmerge.mandatory.mr1;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
+import academy.cashbackmerge.Board;
+import academy.cashbackmerge.CampaignConfig;
+import academy.cashbackmerge.GameInitializer;
+import academy.cashbackmerge.GameState;
+import academy.cashbackmerge.SpawnRule;
+import academy.cashbackmerge.SpawnService;
+import java.math.BigDecimal;
+import java.util.List;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -11,10 +20,23 @@ import org.junit.jupiter.api.Test;
 class SeedTest {
 
     @Test
-    @Disabled("MR1: реализуй тест и удали эту строку")
     @DisplayName("Одинаковый конфиг и seed дают одинаковое начальное поле")
     void sameConfigAndSeedProduceSameInitialBoard() {
-        fail("Тест не реализован");
+        CampaignConfig config = new CampaignConfig(
+                10, List.of(new SpawnRule(1, new BigDecimal("0.85")), new SpawnRule(2, new BigDecimal("0.15"))));
+        long seed = 12345L;
+
+        GameInitializer initializer = new GameInitializer(new SpawnService());
+
+        GameState firstGame = initializer.createGame(config, seed);
+        GameState secondGame = initializer.createGame(config, seed);
+        for (int row = 0; row < Board.SIZE; row++) {
+            for (int col = 0; col < Board.SIZE; col++) {
+                assertEquals(
+                        firstGame.getBoard().getTile(row, col),
+                        secondGame.getBoard().getTile(row, col));
+            }
+        }
     }
 
     @Test
