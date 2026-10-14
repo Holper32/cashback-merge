@@ -6,7 +6,6 @@ import java.util.List;
 public class Board {
 
     public record Position(int row, int col) {}
-    ;
 
     public static final int SIZE = 4;
     private final Tile[][] grid;
@@ -15,11 +14,11 @@ public class Board {
         this.grid = new Tile[SIZE][SIZE];
     }
 
-    public Board(Board other) {
+    public Board(Tile[][] grid) {
         this.grid = new Tile[SIZE][SIZE];
         for (int r = 0; r < SIZE; r++) {
             for (int c = 0; c < SIZE; c++) {
-                this.grid[r][c] = other.grid[r][c];
+                this.grid[r][c] = grid[r][c];
             }
         }
     }

@@ -8,11 +8,11 @@ public class SpawnService {
 
     private static final int RANDOM_SCALE = 10_000;
 
-    public void spawnTile(Board board, List<SpawnRule> spawnRules, Random random) {
+    public boolean spawnTile(Board board, List<SpawnRule> spawnRules, Random random) {
         List<Board.Position> empty = board.getEmptyPositions();
 
         if (empty.isEmpty()) {
-            throw new IllegalArgumentException("Не осталось свободных клеток");
+            return false;
         }
 
         Board.Position pos = empty.get(random.nextInt(empty.size()));
@@ -31,5 +31,6 @@ public class SpawnService {
             }
         }
         board.setTile(pos.row(), pos.col(), new Tile(value));
+        return true;
     }
 }

@@ -1,7 +1,7 @@
 package academy.cashbackmerge;
 
 public class GameState {
-    private final Board board;
+    private Board board;
     private int movesLeft;
     private int score;
 
@@ -15,12 +15,8 @@ public class GameState {
         return board;
     }
 
-    public int getScore() {
-        return score;
-    }
-
-    public int getMovesLeft() {
-        return movesLeft;
+    public void setBoard(Board board) {
+        this.board = board;
     }
 
     public void decrementMoves() {
