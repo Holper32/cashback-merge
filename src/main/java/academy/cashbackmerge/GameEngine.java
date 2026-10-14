@@ -85,7 +85,8 @@ public class GameEngine {
         int i = 0;
         while (i < nonNulls.size()) {
             if (i + 1 < nonNulls.size()
-                    && nonNulls.get(i).value() == nonNulls.get(i + 1).value()) {
+                    && nonNulls.get(i).value() == nonNulls.get(i + 1).value()
+                    && nonNulls.get(i).value() * 2 <= Tile.MAX_VALUE) {
 
                 int newValue = nonNulls.get(i).value() + nonNulls.get(i + 1).value();
                 merged.add(new Tile(newValue));
