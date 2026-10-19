@@ -32,4 +32,8 @@ public class GameState {
     public boolean isGameOver() {
         return movesLeft <= 0;
     }
+
+    public int getScore() {
+        return score;
+    }
 }

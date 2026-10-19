@@ -1,0 +1,111 @@
+package academy.cashbackmerge;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Map;
+import java.util.Random;
+import java.util.TreeMap;
+
+public class SimulationService {
+
+    private final GameEngine gameEngine = new GameEngine();
+    private final SpawnService spawnService = new SpawnService();
+    private final GameInitializer initializer = new GameInitializer(spawnService);
+    private final GameService gameService = new GameService(gameEngine, spawnService);
+
+    public SimulationReport simulate(CampaignConfig config, int playersCount, String strategyName, long baseSeed) {
+        if (config == null) {
+            throw new IllegalArgumentException("Конфигурация не должна быть null");
+        }
+
+        if (playersCount <= 0) {
+            throw new IllegalArgumentException("Количество игроков должно быть больше 0");
+        }
+
+        if (strategyName == null || strategyName.isBlank()) {
+            throw new IllegalArgumentException("Название стратегии не должно быть пустым");
+        }
+
+        config.validate();
+
+        if (config.maxRewardAllowedRate() == null) {
+            throw new IllegalArgumentException("Не задан maxRewardAllowedRate");
+        }
+
+        PlayerStrategy strategy =
+                switch (strategyName) {
+                    case "random" -> new RandomStrategy();
+                    case "greedy-score" -> new GreedyScoreStrategy();
+                    default -> throw new IllegalArgumentException("Неизвестная стратегия: " + strategyName);
+                };
+
+        Map<Integer, Integer> maxTileDistribution = new TreeMap<>();
+        Map<Integer, Integer> rewardDistribution = new TreeMap<>();
+
+        long totalScore = 0;
+        long maxScore = 0;
+        int maxRewardCount = 0;
+
+        Random seedRandom = new Random(baseSeed);
+
+        for (int i = 0; i < playersCount; i++) {
+            long playerSeed = seedRandom.nextLong();
+
+            GameState state = initializer.createGame(config, playerSeed);
+
+            Random playerRandom = new Random(playerSeed + 1);
+
+            while (!state.isGameOver()) {
+                MoveDirection direction = strategy.chooseMove(state, gameEngine, playerRandom);
+
+                if (direction == null) {
+                    break;
+                }
+
+                boolean success = gameService.applyMove(state, config, direction, playerRandom);
+
+                if (!success) {
+                    throw new IllegalStateException(
+                            "Стратегия " + strategy.getName() + " выбрала недопустимый ход: " + direction);
+                }
+            }
+
+            int finalMaxTile = RewardService.getMaxTileValue(state.getBoard());
+
+            maxTileDistribution.merge(finalMaxTile, 1, Integer::sum);
+
+            BigDecimal reward = RewardService.getReward(finalMaxTile, config.rewardTiers());
+
+            int rewardInt = reward.intValueExact();
+
+            rewardDistribution.merge(rewardInt, 1, Integer::sum);
+
+            if (finalMaxTile >= config.maxRewardCashback()) {
+                maxRewardCount++;
+            }
+
+            long score = state.getScore();
+            totalScore += score;
+            maxScore = Math.max(maxScore, score);
+        }
+
+        double averageScore = (double) totalScore / playersCount;
+
+        BigDecimal maxRewardRate =
+                BigDecimal.valueOf(maxRewardCount).divide(BigDecimal.valueOf(playersCount), 10, RoundingMode.HALF_UP);
+
+        String status = maxRewardRate.compareTo(config.maxRewardAllowedRate()) <= 0 ? "OK" : "FAILED";
+
+        return new SimulationReport(
+                playersCount,
+                config.movesLimit(),
+                baseSeed,
+                strategy.getName(),
+                maxTileDistribution,
+                rewardDistribution,
+                averageScore,
+                maxScore,
+                maxRewardRate,
+                status);
+    }
+}

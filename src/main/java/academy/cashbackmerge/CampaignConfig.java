@@ -32,8 +32,9 @@ public record CampaignConfig(
         if (sum.compareTo(BigDecimal.ONE) != 0) {
             throw new IllegalArgumentException("Сумма вероятностей должна быть ровно равна 1.0, получено: " + sum);
         }
-        if (maxRewardAllowedRate != null &&
-            (maxRewardAllowedRate.compareTo(BigDecimal.ZERO) < 0 || maxRewardAllowedRate.compareTo(BigDecimal.ONE) > 0)) {
+        if (maxRewardAllowedRate != null
+                && (maxRewardAllowedRate.compareTo(BigDecimal.ZERO) < 0
+                        || maxRewardAllowedRate.compareTo(BigDecimal.ONE) > 0)) {
             throw new IllegalArgumentException("maxRewardAllowedRate должна быть в диапазоне от 0.0 до 1.0");
         }
     }
