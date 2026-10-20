@@ -7,7 +7,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SimulationCompareService {
+public final class SimulationCompareService {
+
+    private static final double PERCENT_MULTIPLIER = 100.0;
+
+    private SimulationCompareService() {}
+
     public static String compare(List<File> configFiles, int players, String strategy, long seed) throws IOException {
         SimulationService simService = new SimulationService();
         List<SimulationReport> reports = new ArrayList<>();
@@ -32,7 +37,7 @@ public class SimulationCompareService {
                     r.movesLimit(),
                     r.averageScore(),
                     r.maxScore(),
-                    r.maxRewardRate().doubleValue() * 100,
+                    r.maxRewardRate().doubleValue() * PERCENT_MULTIPLIER,
                     r.status()));
         }
         return sb.toString();

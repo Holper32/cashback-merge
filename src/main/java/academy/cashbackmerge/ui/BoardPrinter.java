@@ -17,6 +17,12 @@ public final class BoardPrinter {
     private static final String WHITE = "\u001B[37m";
     private static final String GRAY = "\u001B[90m";
 
+    private static final int TILE_2 = 2;
+    private static final int TILE_4 = 4;
+    private static final int TILE_8 = 8;
+    private static final int TILE_16 = 16;
+    private static final int TILE_32 = 32;
+
     private BoardPrinter() {}
 
     public static String printToString(Board board) {
@@ -52,11 +58,11 @@ public final class BoardPrinter {
     private static String getColorForTile(int value) {
         return switch (value) {
             case 1 -> WHITE;
-            case 2 -> CYAN;
-            case 4 -> GREEN;
-            case 8 -> YELLOW;
-            case 16 -> BLUE;
-            case 32 -> PURPLE;
+            case TILE_2 -> CYAN;
+            case TILE_4 -> GREEN;
+            case TILE_8 -> YELLOW;
+            case TILE_16 -> BLUE;
+            case TILE_32 -> PURPLE;
             default -> RED;
         };
     }

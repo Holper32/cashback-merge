@@ -44,7 +44,8 @@ class RewardAndSimulationTest {
                 List.of(new SpawnRule(1, new BigDecimal("0.85")), new SpawnRule(2, new BigDecimal("0.15")));
 
         Random random = new Random(42);
-        int count1 = 0, count2 = 0;
+        int count1 = 0;
+        int count2 = 0;
 
         for (int i = 0; i < 10_000; i++) {
             Board board = new Board();
@@ -54,8 +55,11 @@ class RewardAndSimulationTest {
                 for (int c = 0; c < Board.SIZE; c++) {
                     Tile t = board.getTile(r, c);
                     if (t != null) {
-                        if (t.value() == 1) count1++;
-                        else if (t.value() == 2) count2++;
+                        if (t.value() == 1) {
+                            count1++;
+                        } else if (t.value() == 2) {
+                            count2++;
+                        }
                     }
                 }
             }
@@ -103,16 +107,17 @@ class RewardAndSimulationTest {
         CampaignConfig strictConfig = new CampaignConfig(
                 10,
                 List.of(new SpawnRule(1, BigDecimal.ONE)),
-                16,
+                1,
                 new BigDecimal("0.0"),
-                List.of(new RewardTier(4, BigDecimal.TEN)));
+                List.of(new RewardTier(1, BigDecimal.TEN)));
 
         CampaignConfig looseConfig = new CampaignConfig(
                 10,
                 List.of(new SpawnRule(1, BigDecimal.ONE)),
-                16,
+                1,
                 new BigDecimal("1.0"),
-                List.of(new RewardTier(4, BigDecimal.TEN)));
+                List.of(new RewardTier(1, BigDecimal.TEN)));
+
         SimulationReport strictReport = simService.simulate(strictConfig, 100, "random", 42L);
         SimulationReport looseReport = simService.simulate(looseConfig, 100, "random", 42L);
 

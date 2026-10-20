@@ -14,6 +14,8 @@ import academy.cashbackmerge.simulation.SimulationCompareService;
 import academy.cashbackmerge.simulation.SimulationReport;
 import academy.cashbackmerge.simulation.SimulationService;
 import java.io.File;
+import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Arrays;
@@ -26,9 +28,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class CliApplication {
+
     private static final Logger LOG = LoggerFactory.getLogger(CliApplication.class);
 
     public void run(String[] args) {
+        if (args == null || args.length == 0) {
+            System.out.println("Введите команды!!!");
+            return;
+        }
+
         String command = args[0];
         Map<String, String> params = parseArgs(args);
 
@@ -42,13 +50,67 @@ public class CliApplication {
                     System.err.println("Неизвестная команда: " + command);
                 }
             }
-        } catch (Exception e) {
-            System.err.println("Ошибка: " + e.getMessage());
-            LOG.error("Критическая ошибка", e);
+        } catch (IOException e) {
+            System.err.println("Ошибка ввода-вывода: " + e.getMessage());
+            LOG.error("Ошибка ввода-вывода", e);
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            System.err.println("Ошибка выполнения: " + e.getMessage());
+            LOG.error("Ошибка выполнения", e);
         }
     }
 
-    private void runPlay(Map<String, String> params) throws Exception {
+    private void runSimulate(Map<String, String> params) throws IOException {
+        String configPath = getRequired(params, "--config");
+        int players = Integer.parseInt(getRequired(params, "--players"));
+        String strategy = getRequired(params, "--strategy");
+        long seed = Long.parseLong(getRequired(params, "--seed"));
+        String outputPath = params.get("--output");
+
+        CampaignConfig config = ConfigLoader.loadConfig(new File(configPath));
+        SimulationService simService = new SimulationService();
+        SimulationReport report = simService.simulate(config, players, strategy, seed);
+
+        if (outputPath != null && !outputPath.isBlank()) {
+            ReportWriter.write(report, Path.of(outputPath));
+            System.out.println("Отчет сохранен в: " + outputPath);
+        } else {
+            System.out.println("\n" + report.toMarkdown());
+        }
+    }
+
+    private void runCompare(Map<String, String> params) throws IOException {
+        String configsStr = getRequired(params, "--configs");
+        int players = Integer.parseInt(getRequired(params, "--players"));
+        String strategy = getRequired(params, "--strategy");
+        long seed = Long.parseLong(getRequired(params, "--seed"));
+
+        List<File> configFiles = Arrays.stream(configsStr.split(","))
+                .map(String::trim)
+                .map(File::new)
+                .toList();
+
+        String result = SimulationCompareService.compare(configFiles, players, strategy, seed);
+        System.out.println(result);
+    }
+
+    private void runReplay(Map<String, String> params) throws IOException {
+        String configPath = getRequired(params, "--config");
+        long seed = Long.parseLong(getRequired(params, "--seed"));
+        String movesStr = getRequired(params, "--moves");
+
+        CampaignConfig config = ConfigLoader.loadConfig(new File(configPath));
+
+        List<MoveDirection> moves = Arrays.stream(movesStr.split(","))
+                .map(String::trim)
+                .map(String::toUpperCase)
+                .map(MoveDirection::valueOf)
+                .toList();
+
+        GameReplayService replayService = new GameReplayService();
+        replayService.replay(config, seed, moves);
+    }
+
+    private void runPlay(Map<String, String> params) throws IOException {
         String configPath = getRequired(params, "--config");
         long seed = params.containsKey("--seed") ? Long.parseLong(params.get("--seed")) : System.currentTimeMillis();
 
@@ -68,11 +130,10 @@ public class CliApplication {
         System.out.println("Seed: " + seed);
 
         while (!state.isGameOver()) {
-
             System.out.println(BoardPrinter.printToString(state.getBoard()));
 
             int maxTile = RewardService.getMaxTileValue(state.getBoard());
-            var currentReward = RewardService.getReward(maxTile, config.rewardTiers());
+            BigDecimal currentReward = RewardService.getReward(maxTile, config.rewardTiers());
 
             System.out.println("Ходов осталось: " + state.getMovesLeft());
             System.out.println("Текущий Score: " + state.getScore() + " | Награда: " + currentReward);
@@ -80,7 +141,7 @@ public class CliApplication {
 
             String input = scanner.nextLine().trim().toUpperCase();
 
-            if (input.equals("Q")) {
+            if ("Q".equals(input)) {
                 System.out.println("Выход из игры.");
                 break;
             }
@@ -101,7 +162,7 @@ public class CliApplication {
 
             boolean moved = gameService.applyMove(state, config, dir, random);
             if (!moved) {
-                System.out.println("⚠️ В эту сторону ходить нельзя (ничего не меняется).");
+                System.out.println("В эту сторону ходить нельзя (ничего не меняется).");
             }
         }
 
@@ -113,57 +174,6 @@ public class CliApplication {
             System.out.println("Максимальная плитка: " + maxTile + "%");
             System.out.println("Твоя награда: " + RewardService.getReward(maxTile, config.rewardTiers()));
         }
-    }
-
-    private void runSimulate(Map<String, String> params) throws Exception {
-        String configPath = getRequired(params, "--config");
-        int players = Integer.parseInt(getRequired(params, "--players"));
-        String strategy = getRequired(params, "--strategy");
-        long seed = Long.parseLong(getRequired(params, "--seed"));
-        String outputPath = params.get("--output");
-
-        CampaignConfig config = ConfigLoader.loadConfig(new File(configPath));
-        SimulationService simService = new SimulationService();
-        SimulationReport report = simService.simulate(config, players, strategy, seed);
-
-        if (outputPath != null && !outputPath.isBlank()) {
-            ReportWriter.write(report, Path.of(outputPath));
-            System.out.println("Отчет сохранен в: " + outputPath);
-        } else {
-            System.out.println("\n" + report.toMarkdown());
-        }
-    }
-
-    private void runCompare(Map<String, String> params) throws Exception {
-        String configsStr = getRequired(params, "--configs");
-        int players = Integer.parseInt(getRequired(params, "--players"));
-        String strategy = getRequired(params, "--strategy");
-        long seed = Long.parseLong(getRequired(params, "--seed"));
-
-        List<File> configFiles = Arrays.stream(configsStr.split(","))
-                .map(String::trim)
-                .map(File::new)
-                .toList();
-
-        String result = SimulationCompareService.compare(configFiles, players, strategy, seed);
-        System.out.println(result);
-    }
-
-    private void runReplay(Map<String, String> params) throws Exception {
-        String configPath = getRequired(params, "--config");
-        long seed = Long.parseLong(getRequired(params, "--seed"));
-        String movesStr = getRequired(params, "--moves");
-
-        CampaignConfig config = ConfigLoader.loadConfig(new File(configPath));
-
-        List<MoveDirection> moves = Arrays.stream(movesStr.split(","))
-                .map(String::trim)
-                .map(String::toUpperCase)
-                .map(MoveDirection::valueOf)
-                .toList();
-
-        GameReplayService replayService = new GameReplayService();
-        replayService.replay(config, seed, moves);
     }
 
     private String getRequired(Map<String, String> params, String key) {
