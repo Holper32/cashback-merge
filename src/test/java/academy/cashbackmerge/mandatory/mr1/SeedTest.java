@@ -3,11 +3,11 @@ package academy.cashbackmerge.mandatory.mr1;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
-import academy.cashbackmerge.model.Board;
 import academy.cashbackmerge.config.CampaignConfig;
-import academy.cashbackmerge.engine.GameInitializer;
-import academy.cashbackmerge.model.GameState;
 import academy.cashbackmerge.config.SpawnRule;
+import academy.cashbackmerge.engine.GameInitializer;
+import academy.cashbackmerge.model.Board;
+import academy.cashbackmerge.model.GameState;
 import academy.cashbackmerge.service.SpawnService;
 import java.math.BigDecimal;
 import java.util.List;

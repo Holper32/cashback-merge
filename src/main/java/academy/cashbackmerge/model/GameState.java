@@ -36,4 +36,8 @@ public class GameState {
     public int getScore() {
         return score;
     }
+
+    public int getMovesLeft() {
+        return movesLeft;
+    }
 }

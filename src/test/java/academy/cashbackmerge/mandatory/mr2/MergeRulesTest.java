@@ -4,8 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import academy.cashbackmerge.model.Board;
 import academy.cashbackmerge.engine.GameEngine;
+import academy.cashbackmerge.model.Board;
 import academy.cashbackmerge.model.MoveDirection;
 import academy.cashbackmerge.model.MoveResult;
 import academy.cashbackmerge.model.Tile;

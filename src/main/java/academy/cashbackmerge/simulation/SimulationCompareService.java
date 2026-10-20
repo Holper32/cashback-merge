@@ -2,7 +2,6 @@ package academy.cashbackmerge.simulation;
 
 import academy.cashbackmerge.config.CampaignConfig;
 import academy.cashbackmerge.config.ConfigLoader;
-
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;

@@ -1,13 +1,12 @@
 package academy.cashbackmerge.service;
 
-import academy.cashbackmerge.ui.BoardPrinter;
+import academy.cashbackmerge.config.CampaignConfig;
 import academy.cashbackmerge.engine.GameEngine;
 import academy.cashbackmerge.engine.GameInitializer;
 import academy.cashbackmerge.engine.GameService;
 import academy.cashbackmerge.model.GameState;
 import academy.cashbackmerge.model.MoveDirection;
-import academy.cashbackmerge.config.CampaignConfig;
-
+import academy.cashbackmerge.ui.BoardPrinter;
 import java.util.List;
 import java.util.Random;
 

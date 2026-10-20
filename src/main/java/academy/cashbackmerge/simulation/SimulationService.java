@@ -1,20 +1,20 @@
 package academy.cashbackmerge.simulation;
 
-import academy.cashbackmerge.service.RewardService;
-import academy.cashbackmerge.service.SpawnService;
+import academy.cashbackmerge.config.CampaignConfig;
 import academy.cashbackmerge.engine.GameEngine;
 import academy.cashbackmerge.engine.GameInitializer;
 import academy.cashbackmerge.engine.GameService;
 import academy.cashbackmerge.model.GameState;
 import academy.cashbackmerge.model.MoveDirection;
-import academy.cashbackmerge.config.CampaignConfig;
+import academy.cashbackmerge.service.RewardService;
+import academy.cashbackmerge.service.SpawnService;
 import academy.cashbackmerge.strategy.GreedyScoreStrategy;
 import academy.cashbackmerge.strategy.PlayerStrategy;
 import academy.cashbackmerge.strategy.RandomStrategy;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Random;
 import java.util.TreeMap;
 
@@ -68,17 +68,17 @@ public class SimulationService {
             Random playerRandom = new Random(playerSeed + 1);
 
             while (!state.isGameOver()) {
-                MoveDirection direction = strategy.chooseMove(state, gameEngine, playerRandom);
+                Optional<MoveDirection> directionOpt = strategy.chooseMove(state, gameEngine, playerRandom);
 
-                if (direction == null) {
+                if (directionOpt.isEmpty()) {
                     break;
                 }
 
-                boolean success = gameService.applyMove(state, config, direction, playerRandom);
+                boolean success = gameService.applyMove(state, config, directionOpt.get(), playerRandom);
 
                 if (!success) {
                     throw new IllegalStateException(
-                            "Стратегия " + strategy.getName() + " выбрала недопустимый ход: " + direction);
+                            "Стратегия " + strategy.getName() + " выбрала недопустимый ход: " + directionOpt.get());
                 }
             }
 

@@ -1,0 +1,14 @@
+{
+  "movesLimit": 15,
+  "spawnRules": [
+    { "cashback": 1, "probability": "0.90" },
+    { "cashback": 2, "probability": "0.10" }
+  ],
+  "maxRewardCashback": 16,
+  "maxRewardAllowedRate": "0.20",
+  "rewardTiers": [
+    { "maxCashback": 4, "reward": "10" },
+    { "maxCashback": 8, "reward": "50" },
+    { "maxCashback": 16, "reward": "200" }
+  ]
+}

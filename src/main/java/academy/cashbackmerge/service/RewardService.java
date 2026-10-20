@@ -1,9 +1,8 @@
 package academy.cashbackmerge.service;
 
+import academy.cashbackmerge.config.RewardTier;
 import academy.cashbackmerge.model.Board;
 import academy.cashbackmerge.model.Tile;
-import academy.cashbackmerge.config.RewardTier;
-
 import java.math.BigDecimal;
 import java.util.List;
 

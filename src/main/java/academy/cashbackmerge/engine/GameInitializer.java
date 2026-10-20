@@ -1,10 +1,9 @@
 package academy.cashbackmerge.engine;
 
-import academy.cashbackmerge.service.SpawnService;
+import academy.cashbackmerge.config.CampaignConfig;
 import academy.cashbackmerge.model.Board;
 import academy.cashbackmerge.model.GameState;
-import academy.cashbackmerge.config.CampaignConfig;
-
+import academy.cashbackmerge.service.SpawnService;
 import java.util.Random;
 
 public class GameInitializer {

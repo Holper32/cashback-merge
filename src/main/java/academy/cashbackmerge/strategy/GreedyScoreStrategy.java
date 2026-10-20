@@ -4,7 +4,7 @@ import academy.cashbackmerge.engine.GameEngine;
 import academy.cashbackmerge.model.GameState;
 import academy.cashbackmerge.model.MoveDirection;
 import academy.cashbackmerge.model.MoveResult;
-
+import java.util.Optional;
 import java.util.Random;
 
 public class GreedyScoreStrategy implements PlayerStrategy {
@@ -14,7 +14,7 @@ public class GreedyScoreStrategy implements PlayerStrategy {
     }
 
     @Override
-    public MoveDirection chooseMove(GameState state, GameEngine engine, Random random) {
+    public Optional<MoveDirection> chooseMove(GameState state, GameEngine engine, Random random) {
         MoveDirection bestDir = null;
         int maxScoreGain = -1;
 
@@ -28,14 +28,6 @@ public class GreedyScoreStrategy implements PlayerStrategy {
             }
         }
 
-        if (bestDir == null) {
-            for (MoveDirection dir : MoveDirection.values()) {
-                MoveResult res = engine.applyMove(state.getBoard(), dir);
-                if (res.moved()) {
-                    return dir;
-                }
-            }
-        }
-        return bestDir;
+        return Optional.ofNullable(bestDir);
     }
 }
