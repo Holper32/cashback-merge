@@ -1,4 +1,16 @@
-package academy.cashbackmerge;
+package academy.cashbackmerge.simulation;
+
+import academy.cashbackmerge.service.RewardService;
+import academy.cashbackmerge.service.SpawnService;
+import academy.cashbackmerge.engine.GameEngine;
+import academy.cashbackmerge.engine.GameInitializer;
+import academy.cashbackmerge.engine.GameService;
+import academy.cashbackmerge.model.GameState;
+import academy.cashbackmerge.model.MoveDirection;
+import academy.cashbackmerge.config.CampaignConfig;
+import academy.cashbackmerge.strategy.GreedyScoreStrategy;
+import academy.cashbackmerge.strategy.PlayerStrategy;
+import academy.cashbackmerge.strategy.RandomStrategy;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

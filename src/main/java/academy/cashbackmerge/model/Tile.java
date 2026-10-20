@@ -1,4 +1,4 @@
-package academy.cashbackmerge;
+package academy.cashbackmerge.model;
 
 public record Tile(int value) {
     public static final int MAX_VALUE = 32;

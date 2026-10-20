@@ -4,11 +4,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import academy.cashbackmerge.Board;
-import academy.cashbackmerge.GameEngine;
-import academy.cashbackmerge.MoveDirection;
-import academy.cashbackmerge.MoveResult;
-import academy.cashbackmerge.Tile;
+import academy.cashbackmerge.model.Board;
+import academy.cashbackmerge.engine.GameEngine;
+import academy.cashbackmerge.model.MoveDirection;
+import academy.cashbackmerge.model.MoveResult;
+import academy.cashbackmerge.model.Tile;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;

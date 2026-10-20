@@ -1,4 +1,4 @@
-package academy.cashbackmerge;
+package academy.cashbackmerge.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;

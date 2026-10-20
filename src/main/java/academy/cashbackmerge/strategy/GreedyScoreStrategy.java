@@ -1,4 +1,9 @@
-package academy.cashbackmerge;
+package academy.cashbackmerge.strategy;
+
+import academy.cashbackmerge.engine.GameEngine;
+import academy.cashbackmerge.model.GameState;
+import academy.cashbackmerge.model.MoveDirection;
+import academy.cashbackmerge.model.MoveResult;
 
 import java.util.Random;
 

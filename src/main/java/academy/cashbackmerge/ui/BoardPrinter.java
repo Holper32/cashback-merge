@@ -1,4 +1,7 @@
-package academy.cashbackmerge;
+package academy.cashbackmerge.ui;
+
+import academy.cashbackmerge.model.Board;
+import academy.cashbackmerge.model.Tile;
 
 public final class BoardPrinter {
     private BoardPrinter() {}

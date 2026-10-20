@@ -1,4 +1,4 @@
-package academy.cashbackmerge;
+package academy.cashbackmerge.model;
 
 import java.util.ArrayList;
 import java.util.List;

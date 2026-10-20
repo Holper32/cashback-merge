@@ -1,4 +1,4 @@
-package academy.cashbackmerge;
+package academy.cashbackmerge.model;
 
 public enum MoveDirection {
     UP,

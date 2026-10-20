@@ -1,4 +1,6 @@
-package academy.cashbackmerge;
+package academy.cashbackmerge.ui;
+
+import academy.cashbackmerge.simulation.SimulationReport;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

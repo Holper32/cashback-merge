@@ -1,4 +1,9 @@
-package academy.cashbackmerge;
+package academy.cashbackmerge.engine;
+
+import academy.cashbackmerge.model.Board;
+import academy.cashbackmerge.model.MoveDirection;
+import academy.cashbackmerge.model.MoveResult;
+import academy.cashbackmerge.model.Tile;
 
 import java.util.ArrayList;
 import java.util.List;

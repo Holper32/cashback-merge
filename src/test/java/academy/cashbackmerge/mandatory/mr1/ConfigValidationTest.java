@@ -3,8 +3,8 @@ package academy.cashbackmerge.mandatory.mr1;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import academy.cashbackmerge.CampaignConfig;
-import academy.cashbackmerge.SpawnRule;
+import academy.cashbackmerge.config.CampaignConfig;
+import academy.cashbackmerge.config.SpawnRule;
 import java.math.BigDecimal;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;

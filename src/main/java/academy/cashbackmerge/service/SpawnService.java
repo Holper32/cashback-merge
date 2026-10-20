@@ -1,4 +1,8 @@
-package academy.cashbackmerge;
+package academy.cashbackmerge.service;
+
+import academy.cashbackmerge.model.Board;
+import academy.cashbackmerge.model.Tile;
+import academy.cashbackmerge.config.SpawnRule;
 
 import java.math.BigDecimal;
 import java.util.List;

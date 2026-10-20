@@ -1,4 +1,4 @@
-package academy.cashbackmerge;
+package academy.cashbackmerge.simulation;
 
 import java.math.BigDecimal;
 import java.util.Map;
