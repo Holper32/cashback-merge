@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import academy.cashbackmerge.config.CampaignConfig;
+import academy.cashbackmerge.config.RewardTier;
 import academy.cashbackmerge.config.SpawnRule;
 import academy.cashbackmerge.engine.GameEngine;
 import academy.cashbackmerge.engine.GameService;
@@ -29,7 +30,12 @@ class MoveEngineTest {
     private final GameService gameService = new GameService(gameEngine, spawnService);
 
     private CampaignConfig config(int movesLimit) {
-        return new CampaignConfig(movesLimit, List.of(new SpawnRule(1, new BigDecimal("1.0"))));
+        return new CampaignConfig(
+                movesLimit,
+                List.of(new SpawnRule(1, new BigDecimal("1.0"))),
+                16,
+                new BigDecimal("0.20"),
+                List.of(new RewardTier(16, new BigDecimal("100"))));
     }
 
     @Test

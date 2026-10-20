@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import academy.cashbackmerge.config.CampaignConfig;
+import academy.cashbackmerge.config.RewardTier;
 import academy.cashbackmerge.config.SpawnRule;
 import java.math.BigDecimal;
 import java.util.List;
@@ -18,7 +19,11 @@ class ConfigValidationTest {
     @DisplayName("Валидный конфиг принимается")
     void validConfigIsAccepted() {
         CampaignConfig config = new CampaignConfig(
-                10, List.of(new SpawnRule(1, new BigDecimal("0.85")), new SpawnRule(2, new BigDecimal("0.15"))));
+                10,
+                List.of(new SpawnRule(1, new BigDecimal("0.85")), new SpawnRule(2, new BigDecimal("0.15"))),
+                16,
+                new BigDecimal("0.20"),
+                List.of(new RewardTier(16, new BigDecimal("100"))));
         assertDoesNotThrow(config::validate);
     }
 
@@ -26,7 +31,11 @@ class ConfigValidationTest {
     @DisplayName("Сумма вероятностей spawn-правил не равна 1 — конфиг отклоняется")
     void probabilitiesNotSummingToOneAreRejected() {
         CampaignConfig config = new CampaignConfig(
-                10, List.of(new SpawnRule(1, new BigDecimal("0.85")), new SpawnRule(2, new BigDecimal("0.14"))));
+                10,
+                List.of(new SpawnRule(1, new BigDecimal("0.85")), new SpawnRule(2, new BigDecimal("0.14"))),
+                16,
+                new BigDecimal("0.20"),
+                List.of(new RewardTier(16, new BigDecimal("100"))));
         assertThrows(IllegalArgumentException.class, config::validate);
     }
 
@@ -34,14 +43,18 @@ class ConfigValidationTest {
     @DisplayName("movesLimit <= 0 — конфиг отклоняется")
     void nonPositiveMovesLimitIsRejected() {
         CampaignConfig config = new CampaignConfig(
-                0, List.of(new SpawnRule(1, new BigDecimal("0.85")), new SpawnRule(2, new BigDecimal("0.14"))));
+                0,
+                List.of(new SpawnRule(1, new BigDecimal("0.85")), new SpawnRule(2, new BigDecimal("0.15"))),
+                16,
+                new BigDecimal("0.20"),
+                List.of(new RewardTier(16, new BigDecimal("100"))));
         assertThrows(IllegalArgumentException.class, config::validate);
     }
 
     @Test
     @DisplayName("Пустой список spawn-правил — конфиг отклоняется")
     void emptySpawnRulesAreRejected() {
-        CampaignConfig config = new CampaignConfig(0, List.of());
+        CampaignConfig config = new CampaignConfig(0, List.of(), 16, new BigDecimal("0.20"), List.of());
         assertThrows(IllegalArgumentException.class, config::validate);
     }
 }

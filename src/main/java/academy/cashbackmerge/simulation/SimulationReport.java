@@ -32,7 +32,12 @@ public record SimulationReport(
         sb.append("## Распределение максимальных плиток\n");
         maxTileDistribution.forEach((tile, count) ->
                 sb.append("- Плитка ").append(tile).append("%: ").append(count).append(" игроков\n"));
-
+        sb.append("\n## Распределение наград\n");
+        rewardDistribution.forEach((reward, count) -> sb.append("- Награда ")
+                .append(reward)
+                .append(": ")
+                .append(count)
+                .append(" игроков\n"));
         return sb.toString();
     }
 }
